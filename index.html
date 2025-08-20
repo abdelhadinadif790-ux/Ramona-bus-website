@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ramona Bus</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4fff4; color: #333; text-align: center; }
+        h1 { color: green; }
+        .box { background: white; padding: 20px; margin: 20px auto; width: 90%; max-width: 400px; border-radius: 8px; box-shadow: 0px 0px 8px #ccc; }
+        input, select, button { margin: 8px 0; padding: 10px; width: 100%; border-radius: 4px; border: 1px solid #ccc; }
+        button { background: green; color: white; font-weight: bold; cursor: pointer; }
+        footer { margin-top: 30px; font-size: 12px; color: gray; }
+    </style>
+</head>
+<body>
+    <h1>Ramona Bus</h1>
+    <div class="box">
+        <h3>Confirmar asistencia</h3>
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <select id="turno">
+            <option value="mañana">Mañana</option>
+            <option value="tarde">Tarde</option>
+            <option value="noche">Noche</option>
+        </select>
+        <button onclick="confirmar()">Confirmar</button>
+    </div>
+
+    <div class="box">
+        <h3>Lista de pasajeros</h3>
+        <ul id="lista"></ul>
+    </div>
+
+    <footer>Diseñado por Abdelhadi Nadif</footer>
+
+    <script>
+        function confirmar() {
+            let nombre = document.getElementById("nombre").value;
+            let turno = document.getElementById("turno").value;
+
+            if (nombre.trim() === "") {
+                alert("Por favor, escribe tu nombre.");
+                return;
+            }
+
+            let lista = document.getElementById("lista");
+            let item = document.createElement("li");
+            item.textContent = nombre + " - " + turno;
+            lista.appendChild(item);
+        }
+    </script>
+</body>
+</html>
